@@ -1,0 +1,127 @@
+{
+ "approval_ref": "docs/approvals/2026-12-18-decisions.md",
+ "support": [
+  {
+   "path": "LISPowerLaw/Frozen/S17_ordConnected_minBetween_left.lean",
+   "module": "LISPowerLaw.Frozen.S17_ordConnected_minBetween_left",
+   "names": [
+    "LISPowerLaw.ordConnected_minBetween_left",
+    "LISPowerLaw.ordConnected_minBetween_right",
+    "LISPowerLaw.minBetween_eq_iUnion",
+    "LISPowerLaw.measurableSet_minBetween_aux",
+    "LISPowerLaw.measurableSet_minBetween",
+    "LISPowerLaw.measurableSet_excPrec_aux",
+    "LISPowerLaw.measurableSet_excPrec"
+   ],
+   "sha256": "53d05787341289fcdf347d8aae77dcc58d0b07a0a56d40f0aa08ea27258295a9"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S19_measurable_excPsi_aux.lean",
+   "module": "LISPowerLaw.Frozen.S19_measurable_excPsi_aux",
+   "names": [
+    "LISPowerLaw.measurable_excPsi_aux",
+    "LISPowerLaw.measurable_excPsi"
+   ],
+   "sha256": "5b05dacb909f113302b74278699a38ac5b238effc89d6edf7b5e57ccd0ed7c64"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S22_measurableSet_isRegularPoint.lean",
+   "module": "LISPowerLaw.Frozen.S22_measurableSet_isRegularPoint",
+   "names": [
+    "LISPowerLaw.measurableSet_isRegularPoint"
+   ],
+   "sha256": "305cd7e806a077f8adbdec4ce008b944c1cd5cb527380f372193b6a6ba4dd105"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S38_lambdaLower_spec.lean",
+   "module": "LISPowerLaw.Frozen.S38_lambdaLower_spec",
+   "names": [
+    "LISPowerLaw.lambdaLower_spec",
+    "LISPowerLaw.lambdaLower_unique"
+   ],
+   "sha256": "f064f826edb22988f9e1e2070a789172daf90261192d608ba9b2143a667a91e3"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S41_kappaStar_spec.lean",
+   "module": "LISPowerLaw.Frozen.S41_kappaStar_spec",
+   "names": [
+    "LISPowerLaw.kappaStar_spec",
+    "LISPowerLaw.kappaStar_unique"
+   ],
+   "sha256": "8ebe0dab73a9faa2ff25a01c99e2c5b7acb28902ecc6094270901c9772da1ead"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S44_lambdaUpper_inner_bddAbove.lean",
+   "module": "LISPowerLaw.Frozen.S44_lambdaUpper_inner_bddAbove",
+   "names": [
+    "LISPowerLaw.lambdaUpper_inner_bddAbove",
+    "LISPowerLaw.lambdaUpper_outer_bddAbove",
+    "LISPowerLaw.lambdaUpper_bddAbove"
+   ],
+   "sha256": "f70745da7668b53cc1647fb0a06ad9d1f1fdd307ee77f3762885967e60054857"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S76_taggedFragmentLength_antitone.lean",
+   "module": "LISPowerLaw.Frozen.S76_taggedFragmentLength_antitone",
+   "names": [
+    "LISPowerLaw.taggedFragmentLength_antitone"
+   ],
+   "sha256": "1f88749f080ad80bf5f3537b650740b897d2386eb0793c0d8d33d4563c234c04",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S78_taggedHittingTime_set_nonempty.lean",
+   "module": "LISPowerLaw.Frozen.S78_taggedHittingTime_set_nonempty",
+   "names": [
+    "LISPowerLaw.taggedHittingTime_set_nonempty"
+   ],
+   "sha256": "2fa5d79e73e84103623aeefff851680c69479fbcd799b67389d60760645c8e31",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S88_taggedLampertiClock_set_nonempty.lean",
+   "module": "LISPowerLaw.Frozen.S88_taggedLampertiClock_set_nonempty",
+   "names": [
+    "LISPowerLaw.taggedLampertiClock_set_nonempty"
+   ],
+   "sha256": "9f5fc7baf53a77021b82e1b992f8447f080dc86f223e0cbc9ab0d973485618f9",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S90_taggedLampertiXi_absorbed.lean",
+   "module": "LISPowerLaw.Frozen.S90_taggedLampertiXi_absorbed",
+   "names": [
+    "LISPowerLaw.taggedLampertiXi_absorbed"
+   ],
+   "sha256": "8f874545ba31417b25624ef21cb6261a11faaa6d688db79d03afe0d0a419aeb2",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S95_taggedMarkedJumpMeasure_clock_ne_top.lean",
+   "module": "LISPowerLaw.Frozen.S95_taggedMarkedJumpMeasure_clock_ne_top",
+   "names": [
+    "LISPowerLaw.taggedMarkedJumpMeasure_clock_ne_top"
+   ],
+   "sha256": "0a2c99cf8c1f7a2ecbf3e671db6e167d79cdd7339ab4458c4a4bd7b5f5e405fd",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S99_subExcursion_zero_one.lean",
+   "module": "LISPowerLaw.Frozen.S99_subExcursion_zero_one",
+   "names": [
+    "LISPowerLaw.subExcursion_zero_one"
+   ],
+   "sha256": "f31a0258b2a9804c61a7483a042ca0810290daa7361935241867f6c68c62f56d",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  },
+  {
+   "path": "LISPowerLaw/Frozen/S102_minSign_splitCellWitness.lean",
+   "module": "LISPowerLaw.Frozen.S102_minSign_splitCellWitness",
+   "names": [
+    "LISPowerLaw.minSign_splitCellWitness"
+   ],
+   "sha256": "06f55b1c27641bc00a9d279ac12bcddc8fb76a209bc246fa1810516628b335b6",
+   "approval_ref": "docs/approvals/2026-12-19-decisions-P2.md"
+  }
+ ]
+}

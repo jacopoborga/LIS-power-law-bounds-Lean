@@ -1,0 +1,12 @@
+Proposed license split — pending approval of terms and copyright holder
+
+The proposal covers project-authored Lean and Python code, CI workflows,
+JSON manifests and other build configuration under the Apache License 2.0.
+Project-authored documentation would be licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+
+Third-party material retains its own terms. See THIRD_PARTY_NOTICES.md for
+the checkers and replay driver. These proposed grants exclude dependencies,
+the paper, figures, bibliography and bibliography style.
+
+The license texts are in LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using this formalization."
+title: "Lean formalization of power-law bounds for Brownian separable permutons and cographons"
+type: software
+authors:
+  - name: "PLACEHOLDER — formalization authors pending approval"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Borga
+      given-names: Jacopo
+    - family-names: Da Silva
+      given-names: William
+    - family-names: Gwynne
+      given-names: Ewain
+  title: "Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons"
+  journal: Advances in Mathematics
+  volume: 439
+  year: 2024
+  start: "109480"
+  notes: "Article 109480"
+  url: "https://arxiv.org/abs/2303.17030"
