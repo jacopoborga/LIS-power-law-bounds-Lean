@@ -1,6 +1,6 @@
 # Power-law bounds for Brownian separable permutons and cographons
 
-This Lean 4 project formalizes every numbered result below from Borga, Da Silva and Gwynne, *Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons*. Each listed statement is a sealed, frozen anchor. The 191 frozen anchors (85 definitions and 106 theorems) are sealed; the shipped Lean tree is `sorry`-free and the axiom audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
+This Lean 4 project formalizes every numbered result below from Borga, Da Silva and Gwynne, *Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons*. Each listed statement is a sealed, frozen anchor. The 191 frozen anchors (85 definitions and 106 theorems) are sealed; the library is `sorry`-free and the axiom audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
 
 The paper appeared in *Advances in Mathematics* **439** (2024), article **109480**. The reference version for this project is [arXiv:2303.17030v4](https://arxiv.org/abs/2303.17030v4) of 23 December 2026, which corrects a few minor mistakes. Section, result and equation numbers follow v4. We have not compared them with the journal version.
 
@@ -12,6 +12,8 @@ The formalization was written against the corrected TeX that the author supplied
 | Corrected TeX supplied before v4 | `d249168325c47a0444a475b145b99f9a739ca966a02b30784178a6d3fc155d77` |
 
 The [paper-to-Lean correspondence](docs/CORRESPONDENCE.md) maps the 22 results and 58 groups of objects to their declarations and explains the conventions and exclusions. It records the author’s decisions to use the simple Markov property in Proposition 2.3 (Deviation 12) and to retain ζ ≥ 0 throughout Proposition 3.3 (Deviation 18).
+
+The current release is **v1.2** (26 December 2026). It adds a short [statement file](#statement-file-for-palomar) for the three main results, with its proofs and metadata, to v1.1. No theorem statement or definition of the library has changed since v1.0.
 
 ## Formalized results
 
@@ -560,7 +562,23 @@ python3 scripts/axiom_check.py --root . --production-root-is-trusted-base $modul
 python3 scripts/replay.py --root . --jobs 4 $modules LISPowerLaw
 ```
 
-The guard checks every frozen declaration against its shipped hash manifest. The axiom check scans every library and test module for dependencies beyond the three standard axioms listed above. Kernel replay checks the same 962 modules, using at most four replay workers. The two Lean drivers in `scripts/` are part of the checkers and are not replayed. These commands were run on 2026-12-26 in a fresh copy of the files of release v1.1. `lake exe cache get` fetched the Mathlib artifacts. `lake build` finished with exit code 0 and no warnings (20,399 jobs), and the guard printed `FROZEN-ANCHOR GUARD OK`. With the module list above (961 modules plus the root `LISPowerLaw`), the axiom check printed `AXIOM_CHECK: PASS (4182)`, the number of declared constants it scanned (compiler-generated internal ones are not counted). Kernel replay printed `REPLAY: PASS (962 modules, 0 failed)`. It replayed 6,474 of the 6,475 declarations and skipped one compiler-generated unsafe declaration, `LISPowerLaw.Sign.ctorIdx._impl`.
+The guard checks every frozen declaration against its shipped hash manifest. The axiom check scans every library and test module for dependencies beyond the three standard axioms listed above. Kernel replay checks the same 962 modules, using at most four replay workers. The two Lean drivers in `scripts/` are part of the checkers and are not replayed. These commands were run on 2026-12-26 in a fresh copy of the files of release v1.1. `lake exe cache get` fetched the Mathlib artifacts. `lake build` finished with exit code 0 and no warnings (20,399 jobs), and the guard printed `FROZEN-ANCHOR GUARD OK`. With the module list above (961 modules plus the root `LISPowerLaw`), the axiom check printed `AXIOM_CHECK: PASS (4182)`, the number of declared constants it scanned (compiler-generated internal ones are not counted). Kernel replay printed `REPLAY: PASS (962 modules, 0 failed)`. It replayed 6,474 of the 6,475 declarations and skipped one compiler-generated unsafe declaration, `LISPowerLaw.Sign.ctorIdx._impl`. Release v1.2 changes no file of the library, no test and no script; it adds the statement file described next. GitHub runs the build and these three checks on every push to `main`.
+
+### Statement file for Palomar
+
+[Challenge.lean](Challenge.lean) states Theorem 1.1, Theorem 1.3 and Corollary 1.4 in one short file that imports only Mathlib. It is written for readers who want to check what is proved without reading the library. Its six theorems are stated with a deliberate `sorry`. [Solution.lean](Solution.lean) proves the same six statements from the library. Lean's comparator checks that `Solution.lean` proves these six statements, with the same definitions, using only the three standard axioms. In a fresh clone, on Linux with `bubblewrap` installed:
+
+```sh
+lake exe cache get
+lake comparator
+```
+
+- The file defines λ_* and κ^* each as the infimum of the set of solutions of its own equation in (0, 1/2). For the parameters in the paper, the supporting theorems `lowerRoot_spec` and `kappaRoot_spec` say that this set has exactly one element, the number defined. The library defines the same numbers as `lambdaLower` and `kappaStar`, by a choice from existence and uniqueness theorems.
+- The file defines the Brownian cographon as a relation, without a proof inside. The supporting theorem `cographonRel_symm_measurable` says that the relation is symmetric with Borel edge set. The library's `cographon` is a structure that contains this proof.
+- `Solution.lean` proves that the two roots, both exponents and the sampled graphs are equal to those of the library.
+- [formalization.yaml](formalization.yaml) describes the project for the registry, including how AI was used and what was reviewed.
+
+The default `lake build` does not build `Challenge.lean` and `Solution.lean`. The command `lake comparator` does.
 
 ### What the files verify
 

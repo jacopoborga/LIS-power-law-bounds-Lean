@@ -1,0 +1,240 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons"
+  description: >-
+    A Lean 4 and Mathlib formalization of the paper of the same title by Jacopo Borga, William Da
+    Silva and Ewain Gwynne (Advances in Mathematics 439, 2024, article 109480; arXiv:2303.17030v4).
+    For 0 < p < 1, the Brownian separable permuton is a random probability measure on the unit
+    square, and the Brownian cographon is a random graphon. Both are built from a normalized
+    Brownian excursion with independent random signs, plus with probability p, at its local minima.
+    For p = 1/2 they are the limits of uniform separable permutations and uniform cographs. The
+    paper defines explicit exponents 1/2 < alpha_*(p) <= beta^*(p) < 1. The main results say that,
+    for every alpha < alpha_*(p) and beta > beta^*(p), with probability tending to one as n tends to
+    infinity, the longest increasing subsequence of a permutation of size n sampled from the
+    Brownian separable permuton has length between n^alpha and n^beta (Theorem 1.1). The same holds
+    for the largest clique of a graph with n vertices sampled from the Brownian cographon, for its
+    largest independent set with 1 - p in place of p (Theorem 1.3), and for its largest homogeneous
+    set with max(p, 1 - p) in place of p (Corollary 1.4). The project also proves the other nineteen
+    numbered theorems, propositions, lemmas and corollaries of the paper, under the readings
+    recorded in its documentation. The three main results give upper and lower bounds; the project
+    makes no claim of optimality.
+  authors:
+    - "Jacopo Borga"
+  responsible_maintainers:
+    - "Jacopo Borga"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60C05, 05A05, 60J65, 05C80, 05C69, 60G18]
+
+sources:
+  - title: "Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons"
+    authors: ["Jacopo Borga", "William Da Silva", "Ewain Gwynne"]
+    id: "arXiv:2303.17030v4"
+    type: paper
+    location: "Theorem 1.1, Theorem 1.3 and Corollary 1.4, with the exponents of Remark 1.2. Published in Advances in Mathematics 439 (2024), 109480, https://doi.org/10.1016/j.aim.2023.109480"
+    relationship: formalizes
+    note: >-
+      Version 4 of the arXiv paper is the reference for all numbers. The formalization was written
+      against the corrected TeX that the author supplied before version 4 was posted; it has the
+      same numbering and the same statements of the numbered results. Version 4 announces this
+      formalization.
+    author_endorsement: participated
+  - title: "On the Brownian separable permuton"
+    authors: ["Mickaël Maazoun"]
+    id: "arXiv:1711.08986"
+    type: paper
+    location: "Combinatorics, Probability and Computing 29 (2020), 241-266, https://doi.org/10.1017/s0963548319000300"
+    relationship: background
+    note: "Construction of the Brownian separable permuton from the signed excursion, used in the definitions."
+  - title: "Random cographs: Brownian graphon limit and asymptotic degree distribution"
+    authors: ["Frédérique Bassino", "Mathilde Bouvel", "Valentin Féray", "Lucas Gerin", "Mickaël Maazoun", "Adeline Pierrot"]
+    id: "arXiv:1907.08517"
+    type: paper
+    location: "Random Structures and Algorithms 60 (2022), 166-200"
+    relationship: background
+    note: "Definition of the Brownian cographon."
+  - title: "Linear-sized independent sets in random cographs and increasing subsequences in separable permutations"
+    authors: ["Frédérique Bassino", "Mathilde Bouvel", "Michael Drmota", "Valentin Féray", "Lucas Gerin", "Mickaël Maazoun", "Adeline Pierrot"]
+    id: "arXiv:2104.07444"
+    type: paper
+    location: "Combinatorial Theory 2 (2022), no. 3, https://doi.org/10.5070/C62359179"
+    relationship: background
+    note: >-
+      Earlier results: sublinearity of the longest increasing subsequence for permutations sampled
+      from the Brownian separable permutons, and of the largest homogeneous set in uniform cographs.
+      Theorem 1.1 and Corollary 1.4 give power-law bounds for samples from the Brownian separable
+      permutons and the Brownian cographons.
+  - title: "A relation between Brownian bridge and Brownian excursion"
+    authors: ["Wim Vervaat"]
+    type: paper
+    location: "Annals of Probability 7 (1979)"
+    relationship: background
+    note: "The normalized Brownian excursion is defined here as the Vervaat transform of a Brownian bridge."
+  - title: "The longest increasing subsequence of Brownian separable permutons"
+    authors: ["Arka Adhikari", "Jacopo Borga", "Thomas Budzinski", "William Da Silva", "Delphin Sénizergues"]
+    id: "arXiv:2506.19123"
+    type: paper
+    relationship: background
+    note: >-
+      Later work that finds the exact growth exponent for the longest increasing subsequence and for
+      the largest clique, together with a scaling limit. It is not formalized here. The results
+      formalized here are the earlier upper and lower bounds.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    This entry compares Theorem 1.1, Theorem 1.3 and Corollary 1.4, with the explicit exponents of
+    Remark 1.2, and three supporting statements about the definitions. The repository also proves
+    the other nineteen numbered results of the paper in Sections 1 to 6, under the readings recorded
+    in docs/CORRESPONDENCE.md and docs/ERRATA-AND-DEVIATIONS.md. Everything the proofs use is proved
+    in Lean on top of Mathlib; no result from the literature is assumed. The counts below are for
+    the library and Solution.lean. Challenge.lean contains six deliberate placeholders. Outside the
+    scope are the numerical values, endpoint limits and strict monotonicity stated in Remark 1.2,
+    the other remarks, the conjectures, and statements about uniform separable permutations or
+    uniform cographs. A short web search on 26 December 2026 found no earlier formalization of these
+    results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LISPowerLaw.theorem_1_1
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: LISPowerLaw.theorem_1_3
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: LISPowerLaw.corollary_1_4
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6-luna, gpt-6.3-astra, claude-opus-5-5]
+      framework: "Codex CLI and Claude Code, with the LeanAutoformalizationSkills by Scott Armstrong"
+      tool_setup: >-
+        AI agents wrote the Lean statements, definitions and proofs. OpenAI models, run by Codex,
+        wrote almost all of the proofs: GPT-6 Luna did most of the work, and GPT-6.3 Astra the parts
+        where Luna did not finish. Claude Opus 5.5, run by Claude Code, planned the work, split it
+        into tasks, merged the results and audited them. The 85 definition files and the 106 theorem
+        statements that state or connect the results were fixed by hash before their proofs were
+        completed, and a script checks them against a manifest.
+      cost:
+        wall_time: "18 to 20 December 2026 for the statements and proofs; 21 and 22 December for cleanup and checks"
+        spend_usd: "not tracked"
+        hardware: "one cloud server with 16 CPUs and 61 GB of memory; models used through their providers"
+      prompting_notes: >-
+        Each proof task gave an agent a fixed Lean statement, the matching passage of the paper and
+        the lemmas it could use. Audit tasks asked an independent agent to look for errors in a
+        statement or proof before it was accepted.
+    - method: agent
+      models: [claude-opus-5-6, gpt-6.3-astra]
+      framework: "Claude Code and Codex CLI"
+      tool_setup: >-
+        Claude Opus 5.6 wrote Challenge.lean, the short proofs in Solution.lean that connect it to
+        the library, this file and the release documents of version 1.1. GPT-6.3 Astra compared
+        Challenge.lean with the paper and reviewed the documents.
+      cost:
+        wall_time: "26 December 2026"
+        spend_usd: "not tracked"
+        hardware: "the same server"
+  spend_usd: "not tracked"
+  notes: >-
+    Jacopo Borga, one of the authors of the paper, supplied the paper and the references, set the
+    scope, decided how to read the paper where it leaves a choice, and approved the Lean definitions
+    and statements of the numbered results. Of the 191 fixed declarations he approved 125. The other
+    66 are internal statements used between parts of the proof; their approval was delegated to the
+    orchestrating AI agent after an independent AI audit. The restatement in Challenge.lean was
+    prepared separately, after this approval. The Lean code was written by AI agents, not by hand.
+
+fidelity:
+  divergences: >-
+    The three compared results have the content of the paper's statements. The choices made in
+    stating them are these. The normalized Brownian excursion is defined as the Vervaat transform of
+    a Brownian bridge. The signs are attached to the local minima through an enumeration of rational
+    intervals. The theorems hold for every probability space that carries the data, with
+    measurability (or almost everywhere measurability, as part of the assumed laws) as explicit
+    hypotheses. One infinite sample is used for all n. The uniform points that sample the graph are
+    independent of the signed excursion, not only of the cographon. Ties between coordinates, which
+    have probability zero, are broken by index. The cographon is a function, not an equivalence
+    class; it has the value 1 at pairs where the paper defines no sign. Convergence of probabilities
+    is stated for the outer measure of the complement. The exponents are those of Remark 1.2; the
+    roots are taken in (0, 1/2), as in version 4 of the paper. The proof of Corollary 1.4 needs that
+    beta^* is non-decreasing, which the paper does not state and the library proves. Some proofs
+    follow a different route from the paper; the general forms of several cited theorems are
+    replaced by the special cases needed. All 24 deviations, 22 clarifications and the 7 errata
+    found in the paper are listed in docs/ERRATA-AND-DEVIATIONS.md. None of the errata changes the
+    statement of a numbered result.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (statement audits, proof acceptance audits, final audit of the library statements)"
+    - "GPT-6 Luna (statement audits)"
+    - "GPT-6.3 Astra (final audit of the library statements; comparison of Challenge.lean with the paper)"
+  notes: >-
+    The review was done by AI agents. Each package of definitions and statements was audited against
+    the paper by Claude and by a GPT model, independently, before it was fixed. Claude Opus 5.5 and
+    GPT-6.3 Astra then carried out the final audit of all 85 fixed definitions and of all theorems
+    that state a result of the paper. They found no error in a definition or statement, and five
+    inaccurate comments, which were corrected. The Lean kernel replayed every library module (one
+    compiler-generated unsafe declaration is skipped), and only the three standard axioms occur.
+    Jacopo Borga approved the definitions and statements of the numbered results, as described under
+    automation. GPT-6.3 Astra later compared Challenge.lean with version 4 of the paper, found no
+    error in a statement and suggested clearer wording, most of which was adopted. No line-by-line
+    human review of the proofs and no review by a person outside the project are recorded. The
+    journal's peer review concerned the paper, not the formalization.
+
+alignment:
+  namespace: LISPowerLaw
+  note: >-
+    Challenge.lean states the results in a self-contained form. Solution.lean proves them from the
+    library theorems thm_upper_lower_perm, thm_upper_lower_graphons and cor_upper_lower_graphons.
+    The document docs/CORRESPONDENCE.md maps all 22 numbered results to the library.
+  statements:
+    - source: "Theorem 1.1"
+      lean: LISPowerLaw.theorem_1_1
+      module: Solution
+      status: proved
+      note: "Longest increasing subsequence. Includes 1/2 < alpha_*(p) <= beta^*(p) < 1."
+    - source: "Theorem 1.3"
+      lean: LISPowerLaw.theorem_1_3
+      module: Solution
+      status: proved
+      note: "Clique number with p and independence number with 1 - p, for the same sampled graph."
+    - source: "Corollary 1.4"
+      lean: LISPowerLaw.corollary_1_4
+      module: Solution
+      status: proved
+      note: "Largest homogeneous set, with max(p, 1 - p)."
+    - source: "Remark 1.2, definition of lambda_*(p)"
+      lean: LISPowerLaw.lowerRoot_spec
+      module: Solution
+      status: proved
+      note: "Supporting statement: the equation has exactly one solution in (0, 1/2), and it is the number defined in Challenge.lean."
+    - source: "Remark 1.2, (1.5), definition of kappa^*"
+      lean: LISPowerLaw.kappaRoot_spec
+      module: Solution
+      status: proved
+      note: "Supporting statement: the same for equation (1.5)."
+    - source: "Section 1.2, (1.6)"
+      lean: LISPowerLaw.cographonRel_symm_measurable
+      module: Solution
+      status: proved
+      note: "Supporting statement: the relation that defines the cographon is symmetric and has a Borel edge set."
+
+acknowledgements: >-
+  The formalization uses Mathlib, in particular its Brownian motion. The workflow and four of the
+  shipped checking programs come from LeanAutoformalizationSkills by Scott Armstrong; see
+  THIRD_PARTY_NOTICES.md.

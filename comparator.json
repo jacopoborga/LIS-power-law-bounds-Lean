@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LISPowerLaw.theorem_1_1",
+    "LISPowerLaw.theorem_1_3",
+    "LISPowerLaw.corollary_1_4",
+    "LISPowerLaw.lowerRoot_spec",
+    "LISPowerLaw.kappaRoot_spec",
+    "LISPowerLaw.cographonRel_symm_measurable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
