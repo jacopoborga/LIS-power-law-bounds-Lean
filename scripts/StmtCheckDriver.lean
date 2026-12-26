@@ -23,7 +23,10 @@ Canonical form: every subterm that is a proof (by `Meta.isProof`) is replaced by
 `AUTO_PROOF` (proof irrelevance), binder names become `x`, metadata is dropped; binder kinds
 and universe parameters are kept.
 -/
+module
+
 import Lean
+
 open Lean Meta
 
 structure Spec where
@@ -169,7 +172,7 @@ def run (spec : Spec) (env : Environment) : MetaM Json := do
   return Json.mkObj [("theorems", Json.mkObj thms.toList), ("consts", Json.mkObj st.consts.toList),
     ("axioms", Json.mkObj axs.toList), ("complete", true)]
 
-def main (args : List String) : IO UInt32 := do
+public def main (args : List String) : IO UInt32 := do
   let [input] := args
     | IO.eprintln "usage: lean --stdin --run StmtCheckDriver.lean SPEC_JSON < StmtCheckDriver.lean"; return 2
   let spec ← IO.ofExcept <| (Json.parse input) >>= fromJson? (α := Spec)

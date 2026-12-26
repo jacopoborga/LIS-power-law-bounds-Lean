@@ -2,7 +2,14 @@
 
 This Lean 4 project formalizes every numbered result below from Borga, Da Silva and Gwynne, *Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons*. Each listed statement is a sealed, frozen anchor. The 191 frozen anchors (85 definitions and 106 theorems) are sealed; the shipped Lean tree is `sorry`-free and the axiom audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
 
-The paper appeared in *Advances in Mathematics* **439** (2024), article **109480**. This project uses an author-supplied corrected version of the published paper. Its TeX has SHA-256 `d249168325c47a0444a475b145b99f9a739ca966a02b30784178a6d3fc155d77`. The arXiv versions were not used. Section, result and equation numbers follow the corrected source. Its provenance does not establish whether all numbers match the journal version.
+The paper appeared in *Advances in Mathematics* **439** (2024), article **109480**. The reference version for this project is [arXiv:2303.17030v4](https://arxiv.org/abs/2303.17030v4) of 23 December 2026, which corrects a few minor mistakes. Section, result and equation numbers follow v4. We have not compared them with the journal version.
+
+The formalization was written against the corrected TeX that the author supplied before v4 was posted. The two TeX files have the same section, result and equation numbers. The 22 numbered results have the same statements: 19 are identical in the source and three differ only by a removed color macro. Line numbers in the Lean comments and the source ranges in the manifest refer to the earlier file. In the v4 file, lines 1–230 keep their numbers and every later line number is 6 higher. For example, `L803–816` in the comments is lines 809–822 of v4 (Lemma 2.5).
+
+| TeX file | SHA-256 |
+|---|---|
+| arXiv v4, `LIS-sep-perm_LHS-brw-cogr.tex` | `eb3278ecbe46c1e54cc0b8b1fddbc4f0178b6022c1e51af64b0caf5493fc243d` |
+| Corrected TeX supplied before v4 | `d249168325c47a0444a475b145b99f9a739ca966a02b30784178a6d3fc155d77` |
 
 The [paper-to-Lean correspondence](docs/CORRESPONDENCE.md) maps the 22 results and 58 groups of objects to their declarations and explains the conventions and exclusions. It records the author’s decisions to use the simple Markov property in Proposition 2.3 (Deviation 12) and to retain ζ ≥ 0 throughout Proposition 3.3 (Deviation 18).
 
@@ -553,7 +560,7 @@ python3 scripts/axiom_check.py --root . --production-root-is-trusted-base $modul
 python3 scripts/replay.py --root . --jobs 4 $modules LISPowerLaw
 ```
 
-The guard checks every frozen declaration against its shipped hash manifest. The axiom check scans every project module for dependencies beyond the three standard axioms listed above. Kernel replay checks each shipped Lean module, using at most four replay workers. These commands were run on 2026-12-22 in a fresh copy of the files of this release. `lake exe cache get` fetched the Mathlib artifacts. `lake build` finished with exit code 0 and no warnings (20,399 jobs), and the guard printed `FROZEN-ANCHOR GUARD OK`. With the module list above (961 modules plus the root `LISPowerLaw`), the axiom check printed `AXIOM_CHECK: PASS (4182)`, the number of declared constants it scanned. Kernel replay printed `REPLAY: PASS (962 modules, 0 failed)`. It replayed 6,474 of the 6,475 declarations and skipped one compiler-generated unsafe declaration, `LISPowerLaw.Sign.ctorIdx._impl`.
+The guard checks every frozen declaration against its shipped hash manifest. The axiom check scans every library and test module for dependencies beyond the three standard axioms listed above. Kernel replay checks the same 962 modules, using at most four replay workers. The two Lean drivers in `scripts/` are part of the checkers and are not replayed. These commands were run on 2026-12-26 in a fresh copy of the files of release v1.1. `lake exe cache get` fetched the Mathlib artifacts. `lake build` finished with exit code 0 and no warnings (20,399 jobs), and the guard printed `FROZEN-ANCHOR GUARD OK`. With the module list above (961 modules plus the root `LISPowerLaw`), the axiom check printed `AXIOM_CHECK: PASS (4182)`, the number of declared constants it scanned (compiler-generated internal ones are not counted). Kernel replay printed `REPLAY: PASS (962 modules, 0 failed)`. It replayed 6,474 of the 6,475 declarations and skipped one compiler-generated unsafe declaration, `LISPowerLaw.Sign.ctorIdx._impl`.
 
 ### What the files verify
 
@@ -572,14 +579,16 @@ The paper's results are proved here, but several cited results are not formalize
 
 ## Errata and deviations
 
-For the corrected Borga–Da Silva–Gwynne source, the [record](docs/ERRATA-AND-DEVIATIONS.md) lists **7 errata and 24 deviations**, with 22 clarifications counted separately.
+For Borga, Da Silva and Gwynne, the [record](docs/ERRATA-AND-DEVIATIONS.md) lists **7 errata and 24 deviations**, with 22 clarifications counted separately. The errata were found in the corrected TeX that preceded v4. In v4, one is fixed (3), three are partly fixed (2, 5 and 6) and three are still present (1, 4 and 7). None changes the statement of a numbered result.
 
-- The value 0.975 in the abstract and Figure 2 exceeds the rounding interval allowed by a numerical upper bound for β* at p = 1/2. The main results use the formula for β*.
-- In the proof of Lemma 4.3 the other points must meet a threshold reduced by one. The corrected estimate still proves the lemma.
-- In Remark 1.2, κ* is the unique solution of (1.5) in (0, 1/2). Clarification 2 explains how this interval follows from the domain q > −1/2 of Φ in (2.4).
+- Still in v4 (Erratum 1): the value 0.975 in the abstract and Figure 2 exceeds the rounding interval allowed by a numerical upper bound for β* at p = 1/2. The main results use the formula for β*.
+- Partly fixed in v4 (Erratum 2): in the proof of Lemma 4.3 the other points must meet a threshold reduced by one, as v4 now writes. The two minima in (4.6) should be infima. The lemma is unchanged.
+- In Remark 1.2, κ* is the unique solution of (1.5) in (0, 1/2), as v4 now states. Clarification 2 explains how this interval follows from the domain q > −1/2 of Φ in (2.4).
 
 ## License and citation
 
-The [license proposal](LICENSE) would cover project Lean and Python code, CI, JSON and build files under Apache-2.0 and project documentation under CC BY 4.0. Approval and the copyright holder are pending. See [third-party notices](THIRD_PARTY_NOTICES.md) for separate terms. The paper and its figures are excluded.
+This repository, including its documentation, is licensed under the [Apache License 2.0](LICENSE). The [third-party notices](THIRD_PARTY_NOTICES.md) list the files derived from other projects and their terms. The paper and its figures are not included.
 
-Jacopo Borga, William Da Silva and Ewain Gwynne. “Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons.” *Advances in Mathematics* **439** (2024), 109480. [arXiv:2303.17030](https://arxiv.org/abs/2303.17030).
+The author and responsible maintainer of the formalization is Jacopo Borga. Citation data are in [CITATION.cff](CITATION.cff). The paper is:
+
+Jacopo Borga, William Da Silva and Ewain Gwynne. “Power-law bounds for increasing subsequences in Brownian separable permutons and homogeneous sets in Brownian cographons.” *Advances in Mathematics* **439** (2024), 109480. [doi:10.1016/j.aim.2023.109480](https://doi.org/10.1016/j.aim.2023.109480). [arXiv:2303.17030v4](https://arxiv.org/abs/2303.17030v4).

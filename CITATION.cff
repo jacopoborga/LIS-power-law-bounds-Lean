@@ -3,10 +3,12 @@ message: "Please cite the paper below when using this formalization."
 title: "Lean formalization of power-law bounds for Brownian separable permutons and cographons"
 type: software
 authors:
-  - name: "PLACEHOLDER — formalization authors pending approval"
-license:
-  - Apache-2.0
-  - CC-BY-4.0
+  - family-names: Borga
+    given-names: Jacopo
+version: "1.1"
+date-released: "2026-12-26"
+repository-code: "https://github.com/jacopoborga/LIS-power-law-bounds-Lean"
+license: Apache-2.0
 preferred-citation:
   type: article
   authors:
@@ -21,5 +23,6 @@ preferred-citation:
   volume: 439
   year: 2024
   start: "109480"
-  notes: "Article 109480"
-  url: "https://arxiv.org/abs/2303.17030"
+  notes: "Article 109480. The reference version for the formalization is arXiv:2303.17030v4."
+  doi: 10.1016/j.aim.2023.109480
+  url: "https://arxiv.org/abs/2303.17030v4"

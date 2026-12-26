@@ -573,7 +573,7 @@ def check_dependencies(root: Path, base: Base, manifest: bytes) -> dict[str, str
     return ok
 
 
-DRIVER_SHA256 = "96a8afebbc63b308f66c9b4942f6688a4324a718878e15241d0aee45244f8b26"
+DRIVER_SHA256 = "4a7cc42e039e4d5bd07dfcfd6e4d1f7094dd6919c552b0efe35bcba20796a6e5"
 
 
 def driver_source(candidates: list[Path]) -> bytes:

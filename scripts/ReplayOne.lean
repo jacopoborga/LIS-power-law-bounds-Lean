@@ -1,5 +1,8 @@
+module
+
 import Lean.CoreM
 import Lean.Replay
+
 /-! Kernel replay of exactly ONE module's own constants against the environment of its imports,
 with a count check.
 
@@ -18,7 +21,7 @@ usage: `lake env lean --run scripts/ReplayOne.lean MODULE`
 prints `REPLAYED r DECLARED d SKIPPED_UNSAFE u SKIPPED_PARTIAL q`. -/
 open Lean
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   let [arg] := args | throw <| IO.userError "usage: ReplayOne MODULE"
   initSearchPath (← findSysroot)
   let module := arg.toName
